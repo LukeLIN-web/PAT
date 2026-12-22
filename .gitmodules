@@ -1,0 +1,4 @@
+[submodule "third_party/VoLoAgent"]
+	path = third_party/VoLoAgent
+	url = https://github.com/LukeLIN-web/VoLoAgent.git
+	branch = pat
