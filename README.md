@@ -1,6 +1,6 @@
 # PAT: A Local Physical Agent That Teaches Its Own VLA
 
-[Project page](https://lukelin-web.github.io/pat-website/) · [Paper](https://arxiv.org/abs/2612.04896) · Weights: [orchestrator](https://huggingface.co/juyil/PAT-orchestrator), [π0.5](https://huggingface.co/juyil/PAT-pi05)
+[Project page](https://lukelin-web.github.io/pat-website/) · [Paper](https://arxiv.org/abs/2612.04896) · Weights: [orchestrator](https://huggingface.co/juyil/PAT-orchestrator), [π0.5](https://huggingface.co/juyil/PAT-pi05) · Data: [π0.5 episodes](https://huggingface.co/datasets/juyil/PAT-pi05-data)
 
 ## Install
 
@@ -105,4 +105,4 @@ We build our code on [VoLo](https://github.com/NVlabs/VoLoAgent), with [openpi](
 
 ## License
 
-Code and orchestrator weights: Apache-2.0. π0.5 weights: [Gemma terms](https://ai.google.dev/gemma/terms).
+Code and orchestrator weights: Apache-2.0. π0.5 weights: [Gemma terms](https://ai.google.dev/gemma/terms). Data: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
