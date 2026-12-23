@@ -84,6 +84,21 @@ GPUS=0,1,2,3 bash orchestrator/train.sh data/orchestrator checkpoints/my-orchest
 
 `ORCHESTRATOR=checkpoints/my-orchestrator/fp8` evaluates it.
 
+## Citation
+
+```bibtex
+@misc{lin2026pat,
+  title         = {{PAT}: A Local Physical Agent That Teaches Its Own {VLA}},
+  author        = {Lin, Juyi and Ma, Siyuan and Qi, Yu and Luo, Jingwu and Yang, Xiaomeng and
+                   Yang, Chence and Fang, Sen and Yuan, Geng and Wang, Yanzhi},
+  year          = {2026},
+  eprint        = {2612.04896},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO},
+  url           = {https://arxiv.org/abs/2612.04896}
+}
+```
+
 ## Acknowledgements
 
 We build our code on [VoLo](https://github.com/NVlabs/VoLoAgent), with [openpi](https://github.com/Physical-Intelligence/openpi), [RoboLab](https://github.com/NVlabs/RoboLab), [GraspGen](https://github.com/NVlabs/GraspGen), [SAM3](https://github.com/facebookresearch/sam3), [cuRobo](https://github.com/NVlabs/curobo) and [Molmo2](https://huggingface.co/allenai/Molmo2-8B).
