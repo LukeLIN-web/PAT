@@ -58,7 +58,7 @@ GPUS=0,1 OUT=runs/robotarena-long bash ladder/eval_widowx.sh robotarena_long all
 
 ## Real robot
 
-The orchestrator runs as a proxy in front of your own π0.5 server, and the robot client connects to the proxy instead. A 24 GB card holds the orchestrator (`Q3_K_M`) and π0.5 together; on a card of its own, use `Q4_K_M`. If the `llama-server` log says `out of memory`, its answers are wrong: free some memory and restart it.
+The orchestrator runs as a proxy in front of your own π0.5 server, and the robot client connects to the proxy instead. A 24 GB card holds the orchestrator (`Q3_K_M`) and π0.5 together; on a card of its own, use `Q4_K_M`. If something goes wrong, see the [FAQ](FAQ.md).
 
 ```bash
 uv venv --python 3.11 envs/orchestrator && uv pip install --python envs/orchestrator/bin/python -e third_party/VoLoAgent
