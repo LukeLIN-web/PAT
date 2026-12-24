@@ -56,6 +56,54 @@ GPUS=0,1 OUT=runs/simplerenv-long bash ladder/eval_widowx.sh simplerenv_long all
 GPUS=0,1 OUT=runs/robotarena-long bash ladder/eval_widowx.sh robotarena_long all
 ```
 
+## Real robot
+
+The orchestrator runs as a proxy in front of your own π0.5 server, and the robot client connects to the proxy instead. A 24 GB card holds the orchestrator (`Q3_K_M`) and π0.5 together; on a card of its own, use `Q4_K_M`. If the `llama-server` log says `out of memory`, its answers are wrong: free some memory and restart it.
+
+```bash
+uv venv --python 3.11 envs/orchestrator && uv pip install --python envs/orchestrator/bin/python -e third_party/VoLoAgent
+
+# orchestrator, port 8080
+llama-server -hf juyil/PAT-orchestrator-GGUF:Q3_K_M -c 8192 -np 1 --chat-template-kwargs '{"enable_thinking": false}'
+
+# your π0.5, port 8000, from openpi
+XLA_PYTHON_CLIENT_MEM_FRACTION=0.30 uv run scripts/serve_policy.py policy:checkpoint --policy.config=<config> --policy.dir=<checkpoint>
+
+# proxy, port 8001; --check-interval is 5.3 s of control steps, 160 at 30 Hz
+VLM_API_KEY=none envs/orchestrator/bin/vlm-orchestrator --vla-port 8000 --host 127.0.0.1 --port 8001 \
+  --mode subgoal --failure-monitor vlm --recovery-mode replan --vlm-base-url http://127.0.0.1:8080/v1 --vlm-model orchestrator \
+  --check-interval 160 --subgoal-table subgoals.txt --end-episode-when-done --defer-subgoal-until-release 5 \
+  --log-dir runs/real --robolab-output-dir ""
+```
+
+`subgoals.txt` lists the instructions your π0.5 was trained on:
+
+```
+The robot can execute only the following instructions:
+- Put the pink cube on the table.
+- Put the pink cube on the white box.
+Every subgoal must be exactly one of these, copied word for word including the final period.
+```
+
+The client loop, with a new connection for each episode:
+
+```python
+from openpi_client.websocket_client_policy import WebsocketClientPolicy
+
+policy = WebsocketClientPolicy("127.0.0.1", 8001)
+step = 0
+while True:
+    obs = observation()                                  # what your π0.5 takes, with the whole task as "prompt"
+    obs["observation/exterior_image_1_left_raw"] = scene  # uint8 RGB, 640 pixels wide, for the orchestrator
+    obs["observation/wrist_image_left_raw"] = wrist
+    obs["__step"] = step                                 # control steps executed so far
+    obs["__gripper_closed"] = gripper_closed()
+    reply = policy.infer(obs)                            # can take seconds: hold the arm still
+    if reply.get("__episode_done"):
+        break
+    step += execute(reply["actions"])                    # returns the number of steps executed
+```
+
 ## Self-bootstrap π0.5
 
 ```bash
