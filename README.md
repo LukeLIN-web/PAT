@@ -14,6 +14,13 @@ bash scripts/setup.sh  # needs uv, git-lfs and CUDA 12
 
 `GPUS` lists 48 GB cards: orchestrator, Molmo2, tools, then one or more simulators. `ALONE=1` runs π0.5 without the orchestrator, on `GPUS=<tools>,<simulator>,...`. Each script's header lists its options.
 
+On a 24 GB card, serve the orchestrator with [llama.cpp](https://github.com/ggml-org/llama.cpp) and leave its card out of `GPUS`:
+
+```bash
+llama-server -hf juyil/PAT-orchestrator-GGUF:Q4_K_M -c 8192 -np 1 --chat-template-kwargs '{"enable_thinking": false}'
+export VLM_BASE_URL=http://127.0.0.1:8080/v1 VLM_MODEL=orchestrator   # in the shell that runs the evaluation
+```
+
 ```bash
 export GPUS=0,1,2,3
 
