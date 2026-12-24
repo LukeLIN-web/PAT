@@ -85,7 +85,7 @@ The robot can execute only the following instructions:
 Every subgoal must be exactly one of these, copied word for word including the final period.
 ```
 
-The client loop, with a new connection for each episode:
+The client loop, with openpi's [`openpi-client`](https://github.com/Physical-Intelligence/openpi/tree/main/packages/openpi-client) and a new connection for each episode:
 
 ```python
 from openpi_client.websocket_client_policy import WebsocketClientPolicy
