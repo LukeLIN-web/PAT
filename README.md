@@ -1,6 +1,6 @@
 # PAT: A Local Physical Agent That Teaches Its Own VLA
 
-[Project page](https://lukelin-web.github.io/pat-website/) · [Paper](https://arxiv.org/abs/2612.04896) · Weights: [orchestrator](https://huggingface.co/juyil/PAT-orchestrator), [π0.5](https://huggingface.co/juyil/PAT-pi05) · Data: [π0.5 episodes](https://huggingface.co/datasets/juyil/PAT-pi05-data)
+[Project page](https://lukelin-web.github.io/pat-website/) · [Paper](https://arxiv.org/abs/2612.04896) · Weights: [orchestrator](https://huggingface.co/juyil/PAT-orchestrator) ([GGUF](https://huggingface.co/juyil/PAT-orchestrator-GGUF)), [π0.5](https://huggingface.co/juyil/PAT-pi05) · Data: [π0.5 episodes](https://huggingface.co/datasets/juyil/PAT-pi05-data)
 
 ## Install
 
